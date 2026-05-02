@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B A Sohan Kumar — DevOps & Data Analytics Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080c10;
+    --bg2: #0d1117;
+    --bg3: #111820;
+    --card: #0f1923;
+    --border: #1a2d3d;
+    --border2: #1e3a4d;
+    --cyan: #00e5ff;
+    --cyan2: #00b8cc;
+    --green: #00ff88;
+    --green2: #00c96b;
+    --amber: #ffb400;
+    --text: #e2eaf4;
+    --text2: #7a9bb5;
+    --text3: #4a6a84;
+    --mono: 'Space Mono', monospace;
+    --display: 'Syne', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* GRID NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.015) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(8,12,16,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 60px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    width: 100%;
+    justify-content: space-evenly;
+    padding: 0 1rem;
+  }
+
+  .nav-logo {
+    display: none;
+  }
+
+  .nav-links a {
+    color: var(--text2);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--cyan); }
+
+  /* SECTIONS */
+  section {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 100px 2rem;
+  }
+
+  .section-tag {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-tag::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--cyan);
+  }
+
+  h2.section-title {
+    font-family: var(--display);
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.1;
+    margin-bottom: 3rem;
+  }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    max-width: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0 max(2rem, calc((100vw - 1100px)/2));
+    position: relative;
+  }
+
+  .hero-inner { max-width: 1100px; width: 100%; }
+
+  .hero-prefix {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--cyan);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .hero-prefix::before {
+    content: '>';
+    color: var(--green);
+  }
+
+  h1.hero-name {
+    font-family: var(--display);
+    font-size: clamp(48px, 8vw, 96px);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -2px;
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+
+  h1.hero-name .highlight {
+    color: var(--cyan);
+    display: block;
+  }
+
+  .hero-role {
+    font-size: clamp(13px, 1.5vw, 16px);
+    color: var(--text2);
+    margin-bottom: 2rem;
+    max-width: 560px;
+    line-height: 1.8;
+  }
+
+  .hero-role .typed-role {
+    color: var(--green);
+    font-weight: 700;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    padding: 12px 28px;
+    background: var(--cyan);
+    color: #000;
+    text-decoration: none;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+
+  .btn-primary:hover { background: var(--green); transform: translateY(-2px); }
+
+  .btn-outline {
+    padding: 12px 28px;
+    border: 1px solid var(--border2);
+    color: var(--text2);
+    text-decoration: none;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+
+  .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .stat-num {
+    font-family: var(--display);
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--cyan);
+    display: block;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* ACCENT LINE */
+  .accent-line {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, var(--cyan) 0%, transparent 60%);
+    margin-bottom: 1rem;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2px;
+  }
+
+  .skill-category {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    transition: border-color 0.2s;
+  }
+
+  .skill-category:hover { border-color: var(--cyan); }
+
+  .skill-cat-title {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .skill-cat-title .icon {
+    width: 6px;
+    height: 6px;
+    background: var(--cyan);
+    display: inline-block;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .skill-tag {
+    padding: 4px 12px;
+    border: 1px solid var(--border2);
+    font-size: 12px;
+    color: var(--text2);
+    transition: all 0.2s;
+    cursor: default;
+  }
+
+  .skill-tag:hover {
+    border-color: var(--green);
+    color: var(--green);
+    background: rgba(0,255,136,0.05);
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2rem;
+    align-items: start;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .project-card:hover {
+    border-color: var(--cyan);
+    background: rgba(0,229,255,0.02);
+  }
+
+  .project-num {
+    font-family: var(--display);
+    font-size: 64px;
+    font-weight: 800;
+    color: var(--border2);
+    line-height: 1;
+    text-align: right;
+    transition: color 0.2s;
+  }
+
+  .project-card:hover .project-num { color: rgba(0,229,255,0.15); }
+
+  .project-name {
+    font-family: var(--display);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+    line-height: 1.2;
+  }
+
+  .project-desc {
+    color: var(--text2);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .stack-tag {
+    padding: 3px 10px;
+    background: rgba(0,229,255,0.08);
+    border: 1px solid rgba(0,229,255,0.2);
+    color: var(--cyan2);
+    font-size: 11px;
+    letter-spacing: 0.5px;
+  }
+
+  .project-bullets {
+    list-style: none;
+    margin-bottom: 1.5rem;
+  }
+
+  .project-bullets li {
+    font-size: 13px;
+    color: var(--text2);
+    padding: 4px 0;
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .project-bullets li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--green);
+    font-size: 10px;
+    top: 6px;
+  }
+
+  /* EXPERIENCE */
+  .exp-timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .exp-timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, var(--cyan) 0%, var(--border) 100%);
+  }
+
+  .exp-item {
+    position: relative;
+    margin-bottom: 3rem;
+    padding-left: 2rem;
+  }
+
+  .exp-dot {
+    position: absolute;
+    left: -2.375rem;
+    top: 6px;
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--cyan);
+    background: var(--bg);
+    transform: rotate(45deg);
+  }
+
+  .exp-date {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .exp-title {
+    font-family: var(--display);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.25rem;
+  }
+
+  .exp-company {
+    font-size: 13px;
+    color: var(--text3);
+    margin-bottom: 1rem;
+  }
+
+  .exp-bullets {
+    list-style: none;
+  }
+
+  .exp-bullets li {
+    font-size: 13px;
+    color: var(--text2);
+    padding: 5px 0;
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .exp-bullets li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--green);
+    font-size: 10px;
+    top: 7px;
+  }
+
+  /* EDUCATION */
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2px;
+  }
+
+  .edu-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    transition: border-color 0.2s;
+  }
+
+  .edu-card:hover { border-color: var(--amber); }
+
+  .edu-degree {
+    font-family: var(--display);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+  }
+
+  .edu-institution {
+    font-size: 12px;
+    color: var(--text2);
+    margin-bottom: 1rem;
+  }
+
+  .edu-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 1px;
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+  }
+
+  .edu-gpa { color: var(--amber); }
+
+  /* CERTIFICATIONS */
+  .cert-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+  }
+
+  .cert-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: border-color 0.2s;
+  }
+
+  .cert-item:hover { border-color: var(--green); }
+
+  .cert-icon {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--green2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 16px;
+  }
+
+  .cert-name {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.4;
+    font-weight: 700;
+  }
+
+  .cert-issuer {
+    font-size: 11px;
+    color: var(--text3);
+    margin-top: 2px;
+  }
+
+  /* CONTACT */
+  #contact {
+    border-top: 1px solid var(--border);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .contact-headline {
+    font-family: var(--display);
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -1px;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-headline span { color: var(--cyan); }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--text2);
+    text-decoration: none;
+    font-size: 13px;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+  }
+
+  .contact-link:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    background: rgba(0,229,255,0.03);
+  }
+
+  .contact-link-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--text3);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem max(2rem, calc((100vw - 1100px)/2));
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: var(--text3);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* SCROLL FADE */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* CURSOR BLINK */
+  .blink {
+    animation: blink 1s step-end infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .project-card { grid-template-columns: 1fr; }
+    .project-num { display: none; }
+    .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .nav-links { display: none; }
+    .hero-stats { gap: 2rem; }
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border2); }
+  ::-webkit-scrollbar-thumb:hover { background: var(--cyan); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <p class="hero-prefix">init portfolio.sh</p>
+    <h1 class="hero-name">
+      B A Sohan
+      <span class="highlight">Kumar</span>
+    </h1>
+    <p class="hero-role">
+      <span class="typed-role" id="typed-role">DevOps &amp; Data Analytics Engineer</span><span class="blink">_</span><br><br>
+      Building automated CI/CD pipelines, containerizing applications, and deploying scalable solutions on AWS. Focused on system reliability and streamlined development workflows.
+    </p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Get In Touch</a>
+      <a href="#projects" class="btn-outline">View Projects</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <span class="stat-num">3+</span>
+        <span class="stat-label">DevOps Projects</span>
+      </div>
+      <div>
+        <span class="stat-num">2</span>
+        <span class="stat-label">Internships</span>
+      </div>
+      <div>
+        <span class="stat-num">3</span>
+        <span class="stat-label">Certifications</span>
+      </div>
+      <div>
+        <span class="stat-num">15+</span>
+        <span class="stat-label">Technologies</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="fade-in">
+    <p class="section-tag">Technical Arsenal</p>
+    <div class="accent-line"></div>
+    <h2 class="section-title">Skills &amp;<br>Technologies</h2>
+  </div>
+  <div class="skills-grid fade-in">
+    <div class="skill-category">
+      <p class="skill-cat-title"><span class="icon"></span>Cloud &amp; Infrastructure</p>
+      <div class="skill-tags">
+        <span class="skill-tag">AWS EC2</span>
+        <span class="skill-tag">AWS EKS</span>
+        <span class="skill-tag">AWS S3</span>
+        <span class="skill-tag">AWS Lambda</span>
+        <span class="skill-tag">VPC</span>
+        <span class="skill-tag">IAM</span>
+        <span class="skill-tag">CloudFormation</span>
+        <span class="skill-tag">CloudWatch</span>
+        <span class="skill-tag">Route53</span>
+        <span class="skill-tag">DynamoDB</span>
+        <span class="skill-tag">ECR</span>
+        <span class="skill-tag">EBS</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <p class="skill-cat-title"><span class="icon"></span>DevOps &amp; CI/CD</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Jenkins</span>
+        <span class="skill-tag">Docker</span>
+        <span class="skill-tag">Kubernetes</span>
+        <span class="skill-tag">Ansible</span>
+        <span class="skill-tag">Helm</span>
+        <span class="skill-tag">Terraform</span>
+        <span class="skill-tag">Argo CD</span>
+        <span class="skill-tag">GitHub Actions</span>
+        <span class="skill-tag">SonarQube</span>
+        <span class="skill-tag">Trivy</span>
+        <span class="skill-tag">Nexus</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <p class="skill-cat-title"><span class="icon"></span>Data &amp; Analytics</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">R</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">Power BI</span>
+        <span class="skill-tag">NumPy</span>
+        <span class="skill-tag">Pandas</span>
+        <span class="skill-tag">Matplotlib</span>
+        <span class="skill-tag">PostgreSQL</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <p class="skill-cat-title"><span class="icon"></span>Platforms &amp; OS</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Linux</span>
+        <span class="skill-tag">Windows</span>
+        <span class="skill-tag">GitHub</span>
+        <span class="skill-tag">Maven</span>
+        <span class="skill-tag">OWASP</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="fade-in">
+    <p class="section-tag">Featured Work</p>
+    <div class="accent-line"></div>
+    <h2 class="section-title">Projects</h2>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card fade-in">
+      <div>
+        <p class="project-name">Full Stack CI/CD Pipeline on AWS EKS</p>
+        <ul class="project-bullets">
+          <li>Designed and deployed a multi-tier application with MySQL on AWS EKS</li>
+          <li>Implemented CI/CD pipeline with Jenkins &amp; SonarQube for automated builds and quality checks</li>
+          <li>Used Docker and Trivy for containerization and vulnerability scanning</li>
+          <li>Enhanced deployment security using Kubernetes RBAC policies</li>
+        </ul>
+        <div class="project-stack">
+          <span class="stack-tag">Jenkins</span>
+          <span class="stack-tag">Docker</span>
+          <span class="stack-tag">Terraform</span>
+          <span class="stack-tag">SonarQube</span>
+          <span class="stack-tag">Nexus</span>
+          <span class="stack-tag">Trivy</span>
+          <span class="stack-tag">Maven</span>
+          <span class="stack-tag">Kubernetes</span>
+          <span class="stack-tag">AWS EKS</span>
+        </div>
+      </div>
+      <div class="project-num">01</div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div>
+        <p class="project-name">DevOps Pipeline for GO-WebApp</p>
+        <ul class="project-bullets">
+          <li>Automated CI/CD pipeline with GitHub Actions for build, test, and static code analysis</li>
+          <li>Deployed Helm charts to Kubernetes using Argo CD for continuous delivery</li>
+          <li>Reduced manual deployment time by <strong style="color: var(--green)">60%</strong> through automation</li>
+        </ul>
+        <div class="project-stack">
+          <span class="stack-tag">GitHub Actions</span>
+          <span class="stack-tag">Docker</span>
+          <span class="stack-tag">Helm</span>
+          <span class="stack-tag">Kubernetes</span>
+          <span class="stack-tag">Argo CD</span>
+        </div>
+      </div>
+      <div class="project-num">02</div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div>
+        <p class="project-name">DevSecOps Pipeline for Secure Deployment</p>
+        <ul class="project-bullets">
+          <li>Built an end-to-end Jenkins pipeline integrating security scans at each stage</li>
+          <li>Automated vulnerability detection and Docker image security checks</li>
+          <li>Improved application security compliance by embedding OWASP checks</li>
+        </ul>
+        <div class="project-stack">
+          <span class="stack-tag">Jenkins</span>
+          <span class="stack-tag">SonarQube</span>
+          <span class="stack-tag">OWASP</span>
+          <span class="stack-tag">Trivy</span>
+          <span class="stack-tag">Docker</span>
+        </div>
+      </div>
+      <div class="project-num">03</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="fade-in">
+    <p class="section-tag">Work History</p>
+    <div class="accent-line"></div>
+    <h2 class="section-title">Experience</h2>
+  </div>
+  <div class="exp-timeline fade-in">
+
+    <div class="exp-item">
+      <div class="exp-dot"></div>
+      <p class="exp-date">Sep 2024 — Aug 2025</p>
+      <p class="exp-title">Data Analytics Engineer Intern</p>
+      <p class="exp-company">Meta Biosciences Pvt. Ltd.</p>
+      <ul class="exp-bullets">
+        <li>Developed a diagnostic analysis platform for pathogen detection using R</li>
+        <li>Built data pipelines for microbiome and antimicrobial resistance (AMR) analysis</li>
+        <li>Integrated Power BI dashboards for visualizing pathogen prevalence and dosage insights</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-dot"></div>
+      <p class="exp-date">2022</p>
+      <p class="exp-title">Machine Learning Engineer Intern</p>
+      <p class="exp-company">Tata Consultancy Services · Remote</p>
+      <ul class="exp-bullets">
+        <li>Developed an ML-based system for handwritten text recognition from images</li>
+        <li>Improved recognition accuracy using optimized preprocessing and ML algorithms</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="fade-in">
+    <p class="section-tag">Academic Background</p>
+    <div class="accent-line"></div>
+    <h2 class="section-title">Education</h2>
+  </div>
+  <div class="edu-grid fade-in">
+    <div class="edu-card">
+      <p class="edu-degree">Master of Engineering in Big Data Analytics</p>
+      <p class="edu-institution">Manipal Institute of Technology, Manipal, Karnataka</p>
+      <div class="edu-meta">
+        <span>Jul 2023 — Aug 2025</span>
+        <span class="edu-gpa">GPA: 7.12</span>
+      </div>
+    </div>
+    <div class="edu-card">
+      <p class="edu-degree">Bachelor of Engineering in Computer Science</p>
+      <p class="edu-institution">Alva's Institute of Engineering &amp; Technology, Mangalore, Karnataka</p>
+      <div class="edu-meta">
+        <span>Aug 2018 — Jul 2022</span>
+        <span class="edu-gpa">GPA: 7.00</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CERTS -->
+  <div style="margin-top: 4rem;" class="fade-in">
+    <p class="section-tag">Credentials</p>
+    <div class="accent-line"></div>
+    <h2 class="section-title" style="margin-bottom: 1.5rem;">Certifications</h2>
+    <div class="cert-list">
+      <div class="cert-item">
+        <div class="cert-icon">⚙</div>
+        <div>
+          <p class="cert-name">DevOps on AWS Specialization</p>
+          <p class="cert-issuer">Coursera · Amazon Web Services</p>
+        </div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon">⬡</div>
+        <div>
+          <p class="cert-name">Infrastructure Automation with Terraform</p>
+          <p class="cert-issuer">Coursera · Whizlabs</p>
+        </div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon">◈</div>
+        <div>
+          <p class="cert-name">Data Analysis &amp; Visualization with Power BI</p>
+          <p class="cert-issuer">Coursera · Microsoft</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid fade-in">
+    <div>
+      <p class="section-tag">Get In Touch</p>
+      <div class="accent-line"></div>
+      <h2 class="contact-headline">Let's build<br><span>something</span><br>great.</h2>
+      <p style="color: var(--text2); font-size: 13px; line-height: 1.9; max-width: 360px;">
+        Open to DevOps, Data Analytics, and Cloud Engineering roles. Feel free to reach out for opportunities or collaborations.
+      </p>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:sohannaik218@gmail.com" class="contact-link">
+        <div>
+          <span class="contact-link-label">Email</span>
+          sohannaik218@gmail.com
+        </div>
+      </a>
+      <a href="https://linkedin.com/in/sohan-naik-13a997211" target="_blank" class="contact-link">
+        <div>
+          <span class="contact-link-label">LinkedIn</span>
+          linkedin.com/in/sohan-naik-13a997211
+        </div>
+      </a>
+      <a href="https://github.com/i-sohan" target="_blank" class="contact-link">
+        <div>
+          <span class="contact-link-label">GitHub</span>
+          github.com/i-sohan
+        </div>
+      </a>
+      <a href="tel:+919591035723" class="contact-link">
+        <div>
+          <span class="contact-link-label">Phone</span>
+          +91 9591035723
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>B A Sohan Kumar © 2025</span>
+  <span style="color: var(--border2);">DevOps &amp; Data Analytics Engineer · Bengaluru, India</span>
+</footer>
+
+<script>
+  // Scroll fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Typed roles
+  const roles = [
+    'DevOps Engineer',
+    'Data Analytics Engineer',
+    'Cloud Architect',
+    'CI/CD Specialist',
+    'Kubernetes Engineer'
+  ];
+  let roleIndex = 0;
+  let charIndex = 0;
+  let deleting = false;
+  const el = document.getElementById('typed-role');
+
+  function typeRole() {
+    const current = roles[roleIndex];
+    if (!deleting) {
+      el.textContent = current.slice(0, charIndex + 1);
+      charIndex++;
+      if (charIndex === current.length) {
+        deleting = true;
+        setTimeout(typeRole, 2000);
+        return;
+      }
+    } else {
+      el.textContent = current.slice(0, charIndex - 1);
+      charIndex--;
+      if (charIndex === 0) {
+        deleting = false;
+        roleIndex = (roleIndex + 1) % roles.length;
+      }
+    }
+    setTimeout(typeRole, deleting ? 60 : 100);
+  }
+
+  setTimeout(typeRole, 1000);
+</script>
+</body>
+</html>
